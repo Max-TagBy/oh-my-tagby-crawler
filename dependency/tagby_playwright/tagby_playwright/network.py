@@ -58,8 +58,8 @@ class NetworkCapture:
         self.filter_pattern = filter_pattern
         self.enable_overlay = enable_overlay
         self.requests: list[NetworkRequest] = []
-        # Request 객체를 키로 사용하여 URL 불일치 문제 해결
-        self._pending_requests: dict[Request, tuple[NetworkRequest, float]] = {}
+        # URL을 키로 사용 (같은 URL에 여러 요청 가능하므로 리스트로 저장)
+        self._pending_requests: dict[str, list[tuple[NetworkRequest, float]]] = {}
         self._page: Page | None = None
 
     def _should_capture(self, url: str, resource_type: str) -> bool:
@@ -114,13 +114,26 @@ class NetworkCapture:
         except Exception:
             pass  # 페이지 이동 중 등의 에러 무시
 
+    def _should_log(self, url: str) -> bool:
+        """디버그 로그 출력 여부"""
+        return False  # 디버그 로그 비활성화
+
     async def _handle_request_async(self, request: Request) -> None:
         """요청 이벤트 핸들러 (async)"""
         url = request.url
         resource_type = request.resource_type
+        should_log = self._should_log(url)
+
+        if should_log:
+            print(f"[REQ] {request.method} {url[:100]} (type={resource_type})")
 
         if not self._should_capture(url, resource_type):
+            if should_log:
+                print(f"  -> SKIP (filtered)")
             return
+
+        if should_log:
+            print(f"  -> CAPTURE")
 
         # 요청 헤더
         headers = {}
@@ -150,8 +163,12 @@ class NetworkCapture:
             resource_type=resource_type,
         )
 
-        # 응답 대기를 위해 pending에 저장 (Request 객체를 키로 사용)
-        self._pending_requests[request] = (network_request, time.time())
+        # 응답 대기를 위해 pending에 저장 (URL을 키로 사용, 리스트로 관리)
+        if url not in self._pending_requests:
+            self._pending_requests[url] = []
+        self._pending_requests[url].append((network_request, time.time()))
+        if should_log:
+            print(f"  -> Added to pending")
 
         # 오버레이에 요청 추가 (pending 상태)
         endpoint = urlparse(url).path
@@ -165,14 +182,33 @@ class NetworkCapture:
 
     async def _handle_response_async(self, response: Response) -> None:
         """응답 이벤트 핸들러 (async)"""
-        # response.request를 통해 원래 요청 객체 접근
-        request = response.request
         url = response.url
+        should_log = self._should_log(url)
 
-        if request not in self._pending_requests:
+        if should_log:
+            print(f"[RES] {response.status} {url[:100]}")
+
+        # URL로 pending 요청 찾기 (race condition 대응: 최대 3회 재시도)
+        max_retries = 3
+        for attempt in range(max_retries):
+            if url in self._pending_requests and self._pending_requests[url]:
+                break
+            if attempt < max_retries - 1:
+                await asyncio.sleep(0.05)  # 50ms 대기 후 재시도
+
+        if url not in self._pending_requests or not self._pending_requests[url]:
+            if should_log:
+                print(f"  -> SKIP (not in pending after {max_retries} retries)")
             return
 
-        network_request, start_time = self._pending_requests.pop(request)
+        if should_log:
+            print(f"  -> PROCESS (matched by URL)")
+
+        # FIFO: 첫 번째 요청 꺼내기
+        network_request, start_time = self._pending_requests[url].pop(0)
+        # 리스트가 비면 키 삭제
+        if not self._pending_requests[url]:
+            del self._pending_requests[url]
 
         # 응답 시간 계산
         network_request.response_time_ms = (time.time() - start_time) * 1000
@@ -269,6 +305,13 @@ class NetworkCapture:
         # 요청 목록에 추가
         self.requests.append(network_request)
 
+        # 로그
+        if should_log:
+            body_info = "None"
+            if response_body_preview:
+                body_info = f"{type(response_body_preview).__name__}({len(str(response_body_preview))} chars)"
+            print(f"  is_api={network_request.is_api}, body={body_info}")
+
         # 오버레이 업데이트
         script = get_update_request_script(
             url=url,
@@ -287,10 +330,20 @@ class NetworkCapture:
         if self.on_request:
             self.on_request(network_request)
 
+    def _handle_console(self, msg) -> None:
+        """브라우저 콘솔 메시지 핸들러 (Inspector 로그용)"""
+        text = msg.text
+        # [Inspector] 로그만 Python 터미널에 출력
+        if "[Inspector]" in text:
+            print(f"\n🎯 {text}")
+
     async def attach(self, page: Page) -> None:
         """페이지에 네트워크 캡처 연결"""
         self._page = page
-        
+
+        # 브라우저 콘솔 로그를 Python 터미널로 전달
+        page.on("console", self._handle_console)
+
         # Playwright async API는 async 핸들러를 직접 지원
         page.on("request", lambda req: asyncio.create_task(self._handle_request_async(req)))
         page.on("response", lambda resp: asyncio.create_task(self._handle_response_async(resp)))
