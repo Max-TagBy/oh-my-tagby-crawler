@@ -8,6 +8,7 @@ Revu Network Monitor - Interactive Browser Network Capture Tool
 
 import asyncio
 import json
+import signal
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -151,6 +152,8 @@ class NetworkMonitor:
             enable_overlay=True,
         )
 
+        self._shutdown_event: asyncio.Event | None = None
+
     def _on_request(self, request: NetworkRequest) -> None:
         """네트워크 요청 콜백"""
         self.session.add_request(request)
@@ -170,9 +173,45 @@ class NetworkMonitor:
 
         return str(filepath)
 
+    async def _wait_for_shutdown(self) -> None:
+        """브라우저 종료 또는 shutdown 이벤트 대기"""
+        if self._shutdown_event is None:
+            self._shutdown_event = asyncio.Event()
+
+        # 브라우저 종료와 shutdown 이벤트 중 먼저 발생하는 것을 대기
+        browser_close_task = asyncio.create_task(
+            self.browser_manager.wait_for_close(),
+            name="browser_close"
+        )
+        shutdown_task = asyncio.create_task(
+            self._shutdown_event.wait(),
+            name="shutdown"
+        )
+
+        _, pending = await asyncio.wait(
+            [browser_close_task, shutdown_task],
+            return_when=asyncio.FIRST_COMPLETED,
+        )
+
+        # 완료되지 않은 태스크 취소
+        for task in pending:
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+
     async def run(self) -> None:
         """메인 실행"""
         print_header(self.url)
+
+        # Signal handler 설정
+        self._shutdown_event = asyncio.Event()
+        loop = asyncio.get_running_loop()
+
+        # SIGINT, SIGTERM 핸들러 등록
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            loop.add_signal_handler(sig, self._shutdown_event.set)
 
         try:
             # 브라우저 시작
@@ -199,14 +238,19 @@ class NetworkMonitor:
             console.print("[dim]─" * 50 + "[/dim]")
             console.print("[dim]API requests will be logged below:[/dim]\n")
 
-            # 브라우저가 닫힐 때까지 대기
-            await self.browser_manager.wait_for_close()
+            # 브라우저 종료 또는 Ctrl+C 대기
+            await self._wait_for_shutdown()
 
-        except KeyboardInterrupt:
-            console.print("\n[yellow]Interrupted by user.[/yellow]")
+        except asyncio.CancelledError:
+            console.print("\n[yellow]Cancelled.[/yellow]")
         except Exception as e:
             console.print(f"\n[red]Error: {e}[/red]")
         finally:
+            # Signal handler 제거
+            for sig in (signal.SIGINT, signal.SIGTERM):
+                loop.remove_signal_handler(sig)
+
+            console.print("[dim]Closing browser...[/dim]")
             await self.browser_manager.close()
 
             # 세션 저장 및 요약 출력
@@ -245,11 +289,13 @@ def main(url: str, output: str, filter: str | None):
     브라우저 내 오버레이 UI에서 요청을 확인할 수 있습니다.
     """
     monitor = NetworkMonitor(url=url, output_dir=output, filter_pattern=filter)
-
     try:
         asyncio.run(monitor.run())
-    except KeyboardInterrupt:
-        console.print("\n[yellow]Bye![/yellow]")
+    except (KeyboardInterrupt, SystemExit, asyncio.CancelledError):
+        pass  # graceful shutdown already handled
+    finally:
+        console.print("[green]Bye![/green]")
+        sys.exit(0)
 
 
 if __name__ == "__main__":
