@@ -1,0 +1,93 @@
+{
+  "session_info": {
+    "url": "https://www.revu.net/",
+    "started_at": "2026-01-08T19:43:52.832578",
+    "ended_at": "2026-01-08T19:46:01.464919",
+    "total_requests": 7,
+    "duration": "2m 8s"
+  },
+  "endpoints_summary": [
+    {
+      "endpoint": "/front/v8/channels/47786/events",
+      "method": "POST",
+      "call_count": 1,
+      "avg_response_time_ms": 1.38,
+      "avg_response_size": "501 B",
+      "status_codes": [
+        200
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "timestamp": "2026-01-08T19:43:56.151084",
+      "method": "POST",
+      "url": "https://api.channel.io/front/v8/channels/47786/events",
+      "endpoint": "/front/v8/channels/47786/events",
+      "request_headers": {
+        ":authority": "api.channel.io",
+        ":method": "POST",
+        ":path": "/front/v8/channels/47786/events",
+        ":scheme": "https",
+        "accept": "application/json",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko",
+        "content-length": "558",
+        "content-type": "application/x-www-form-urlencoded",
+        "cookie": "x-veil-id=078315cd-05a7-48c5-ba73-c77fc21a6d4e",
+        "origin": "https://www.revu.net",
+        "priority": "u=1, i",
+        "referer": "https://www.revu.net/",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "cross-site",
+        "sec-fetch-storage-access": "active",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      "request_body": "name=PageView&property=%7B%22title%22%3A%22%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%8C%80%ED%91%9C%20%EC%B2%B4%ED%97%98%EB%8B%A8%2C%20%EC%9D%B8%ED%94%8C%EB%A3%A8%EC%96%B8%EC%84%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%EC%9D%80%20%EB%A0%88%EB%B7%B0%22%2C%22url%22%3A%22https%3A%2F%2Fwww.revu.net%2F%22%2C%22page%22%3A%22https%3A%2F%2Fwww.revu.net%22%2C%22referrer%22%3A%22%22%7D&sessionJWT=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzZXMiLCJleHAiOjE3NzA0NjEwMzYsImlhdCI6MTc2Nzg2OTAzNiwia2V5IjoiNDc3ODYtNjk1ZjhhNmMwZGFiOTVlYmIzZjAifQ.faTllEWRWtrT703dZHsABQHqP2oBOWigmsTsxNauwPM",
+      "response_status": 200,
+      "response_headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "https://www.revu.net",
+        "access-control-expose-headers": "Date,Content-Disposition,x-account,x-session",
+        "content-encoding": "gzip",
+        "content-length": "400",
+        "content-type": "application/json",
+        "date": "Thu, 08 Jan 2026 10:43:56 GMT",
+        "server": "istio-envoy",
+        "vary": "Accept-Encoding,Origin",
+        "x-envoy-upstream-service-time": "13"
+      },
+      "response_body": {
+        "event": {
+          "userId": "695f8a6c0dab95ebb3f0",
+          "id": "695f8a6c2b911bfd79c6",
+          "channelId": "47786",
+          "name": "PageView",
+          "property": {
+            "country": "KR",
+            "os": "Mac OS >=10.15.7",
+            "city": "서울시 광진구",
+            "session": 1767869036000,
+            "ip": "58.122.114.176",
+            "title": "대한민국 대표 체험단, 인플루언서 마케팅은 레뷰",
+            "url": "https://www.revu.net/",
+            "browser": "Chrome 120",
+            "page": "https://www.revu.net",
+            "device": "Apple Macintosh"
+          },
+          "createdAt": 1767869036177,
+          "expireAt": 1775645036178,
+          "managed": true,
+          "version": 1
+        }
+      },
+      "response_size": 501,
+      "response_time_ms": 1.38,
+      "curl": "curl -X POST \\\n  'https://api.channel.io/front/v8/channels/47786/events' \\\n  -H ':authority: api.channel.io' \\\n  -H ':method: POST' \\\n  -H ':path: /front/v8/channels/47786/events' \\\n  -H ':scheme: https' \\\n  -H 'accept: application/json' \\\n  -H 'accept-language: ko' \\\n  -H 'content-type: application/x-www-form-urlencoded' \\\n  -H 'cookie: x-veil-id=078315cd-05a7-48c5-ba73-c77fc21a6d4e' \\\n  -H 'origin: https://www.revu.net' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.revu.net/' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: cross-site' \\\n  -H 'sec-fetch-storage-access: active' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \\\n  -d 'name=PageView&property=%7B%22title%22%3A%22%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%EB%8C%80%ED%91%9C%20%EC%B2%B4%ED%97%98%EB%8B%A8%2C%20%EC%9D%B8%ED%94%8C%EB%A3%A8%EC%96%B8%EC%84%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%EC%9D%80%20%EB%A0%88%EB%B7%B0%22%2C%22url%22%3A%22https%3A%2F%2Fwww.revu.net%2F%22%2C%22page%22%3A%22https%3A%2F%2Fwww.revu.net%22%2C%22referrer%22%3A%22%22%7D&sessionJWT=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzZXMiLCJleHAiOjE3NzA0NjEwMzYsImlhdCI6MTc2Nzg2OTAzNiwia2V5IjoiNDc3ODYtNjk1ZjhhNmMwZGFiOTVlYmIzZjAifQ.faTllEWRWtrT703dZHsABQHqP2oBOWigmsTsxNauwPM'"
+    }
+  ]
+}

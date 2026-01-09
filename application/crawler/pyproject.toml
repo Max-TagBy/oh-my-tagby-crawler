@@ -1,0 +1,30 @@
+[project]
+name = "crawler"
+version = "0.1.0"
+description = "Interactive Network Monitor CLI/TUI Application"
+authors = [{ name = "TagBy", email = "dev@tagby.io" }]
+requires-python = ">=3.10"
+dependencies = [
+    "rich>=13.0.0",
+    "click>=8.0.0",
+    "pyperclip>=1.8.0",
+    "domain",
+    "tagby_playwright",
+]
+
+[tool.uv.sources]
+domain = { path = "../../domain", editable = true }
+tagby_playwright = { path = "../../dependency/tagby_playwright", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["src"]

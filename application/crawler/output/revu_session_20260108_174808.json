@@ -1,0 +1,422 @@
+{
+  "session_info": {
+    "url": "https://www.reviewnote.co.kr/campaigns\\?s\\=popular",
+    "started_at": "2026-01-08T17:47:29.737538",
+    "ended_at": "2026-01-08T17:48:08.227838",
+    "total_requests": 7,
+    "duration": "38s"
+  },
+  "endpoints_summary": [
+    {
+      "endpoint": "/events",
+      "method": "POST",
+      "call_count": 3,
+      "avg_response_time_ms": 8913.09,
+      "avg_response_size": "0 B",
+      "status_codes": [
+        200
+      ]
+    },
+    {
+      "endpoint": "/api/v2/currentUser",
+      "method": "GET",
+      "call_count": 1,
+      "avg_response_time_ms": 32.86,
+      "avg_response_size": "2 B",
+      "status_codes": [
+        200
+      ]
+    },
+    {
+      "endpoint": "/_next/data/pG-pKJ7ku1SNXDuxP4ki8/index.json",
+      "method": "GET",
+      "call_count": 1,
+      "avg_response_time_ms": 26186.41,
+      "avg_response_size": "18.9 KB",
+      "status_codes": [
+        200
+      ]
+    },
+    {
+      "endpoint": "/_next/data/pG-pKJ7ku1SNXDuxP4ki8/campaigns.json",
+      "method": "GET",
+      "call_count": 1,
+      "avg_response_time_ms": 75.43,
+      "avg_response_size": "0 B",
+      "status_codes": [
+        200
+      ]
+    },
+    {
+      "endpoint": "/api/v2/sidos",
+      "method": "GET",
+      "call_count": 1,
+      "avg_response_time_ms": 26985.73,
+      "avg_response_size": "7.4 KB",
+      "status_codes": [
+        200
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "timestamp": "2026-01-08T17:47:45.651165",
+      "method": "GET",
+      "url": "https://www.reviewnote.co.kr/api/v2/currentUser",
+      "endpoint": "/api/v2/currentUser",
+      "request_headers": {
+        ":authority": "www.reviewnote.co.kr",
+        ":method": "GET",
+        ":path": "/api/v2/currentUser",
+        ":scheme": "https",
+        "accept": "application/json, text/plain, */*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "cookie": "isLogin=false; __Host-next-auth.csrf-token=ccc7cf6432dd2668b5871506eeb361e04b7bf0a3e83cb9b7fd8b9e039d9bd3a8%7Cb1da748dadf22189537b22b24c4c5ef23f7d0844f1f05faf52e16e963aad8bd9; __Secure-next-auth.callback-url=https%3A%2F%2Fwww.reviewnote.co.kr; _fbp=fb.2.1767862051986.678081935299820321; _ga_XZVSWF43K1=GS2.1.s1767862052$o1$g0$t1767862052$j60$l0$h0; _ga=GA1.1.332466817.1767862052",
+        "priority": "u=1, i",
+        "referer": "https://www.reviewnote.co.kr/sns/login",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "date": "Thu, 08 Jan 2026 08:47:45 GMT",
+        "etag": "\"38jmpejbxv2\"",
+        "server": "Vercel",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::l8nd7-1767862065642-6bbcf798dbca"
+      },
+      "response_body": "[]",
+      "response_size": 2,
+      "response_time_ms": 32.86,
+      "curl": "curl -X GET \\\n  'https://www.reviewnote.co.kr/api/v2/currentUser' \\\n  -H ':authority: www.reviewnote.co.kr' \\\n  -H ':method: GET' \\\n  -H ':path: /api/v2/currentUser' \\\n  -H ':scheme: https' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'cookie: isLogin=false; __Host-next-auth.csrf-token=ccc7cf6432dd2668b5871506eeb361e04b7bf0a3e83cb9b7fd8b9e039d9bd3a8%7Cb1da748dadf22189537b22b24c4c5ef23f7d0844f1f05faf52e16e963aad8bd9; __Secure-next-auth.callback-url=https%3A%2F%2Fwww.reviewnote.co.kr; _fbp=fb.2.1767862051986.678081935299820321; _ga_XZVSWF43K1=GS2.1.s1767862052$o1$g0$t1767862052$j60$l0$h0; _ga=GA1.1.332466817.1767862052' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.reviewnote.co.kr/sns/login' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-origin' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'"
+    },
+    {
+      "timestamp": "2026-01-08T17:47:32.207318",
+      "method": "POST",
+      "url": "https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no",
+      "endpoint": "/events",
+      "request_headers": {
+        ":authority": "mpc-prod-24-s6uit34pua-uw.a.run.app",
+        ":method": "POST",
+        ":path": "/events?cee=no",
+        ":scheme": "https",
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "content-length": "506",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://www.reviewnote.co.kr",
+        "priority": "u=1, i",
+        "referer": "https://www.reviewnote.co.kr/",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "cross-site",
+        "sec-fetch-storage-access": "active",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      "request_body": {
+        "event_name": "PageView",
+        "fb.dynamic_product_ads": {},
+        "custom_data": {},
+        "event_id": "ob3_plugin-set_cb381ab8caa8570ae776f0476f2e284158955dd9fa96371ded65ed5e278e49cb",
+        "fb.pixel_id": "1560299358294472",
+        "fb.advanced_matching": {},
+        "website_context": {
+          "location": "https://www.reviewnote.co.kr/campaigns",
+          "referrer": "",
+          "isInIFrame": false
+        },
+        "fb.fbp": "fb.2.1767862051986.678081935299820321",
+        "event_meta_info": {
+          "experiment_detail": {
+            "name": "CEE_STRONG_PII",
+            "is_exposed": false,
+            "is_in_control": true,
+            "is_in_treatment": false
+          }
+        }
+      },
+      "response_status": 200,
+      "response_headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "https://www.reviewnote.co.kr",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "content-length": "0",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "application/json",
+        "date": "Thu, 08 Jan 2026 08:47:45 GMT",
+        "server": "Google Frontend",
+        "vary": "origin",
+        "x-cloud-trace-context": "3b7b0ee19d70e3ec90dd0290d3c14105"
+      },
+      "response_body": null,
+      "response_size": 0,
+      "response_time_ms": 13516.77,
+      "curl": "curl -X POST \\\n  'https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no' \\\n  -H ':authority: mpc-prod-24-s6uit34pua-uw.a.run.app' \\\n  -H ':method: POST' \\\n  -H ':path: /events?cee=no' \\\n  -H ':scheme: https' \\\n  -H 'accept: */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'content-type: text/plain;charset=UTF-8' \\\n  -H 'origin: https://www.reviewnote.co.kr' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.reviewnote.co.kr/' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: cross-site' \\\n  -H 'sec-fetch-storage-access: active' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \\\n  -d '{\"event_name\": \"PageView\", \"fb.dynamic_product_ads\": {}, \"custom_data\": {}, \"event_id\": \"ob3_plugin-set_cb381ab8caa8570ae776f0476f2e284158955dd9fa96371ded65ed5e278e49cb\", \"fb.pixel_id\": \"1560299358294472\", \"fb.advanced_matching\": {}, \"website_context\": {\"location\": \"https://www.reviewnote.co.kr/campaigns\", \"referrer\": \"\", \"isInIFrame\": false}, \"fb.fbp\": \"fb.2.1767862051986.678081935299820321\", \"event_meta_info\": {\"experiment_detail\": {\"name\": \"CEE_STRONG_PII\", \"is_exposed\": false, \"is_in_control\": true, \"is_in_treatment\": false}}}'"
+    },
+    {
+      "timestamp": "2026-01-08T17:47:45.725194",
+      "method": "POST",
+      "url": "https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no",
+      "endpoint": "/events",
+      "request_headers": {
+        ":authority": "mpc-prod-24-s6uit34pua-uw.a.run.app",
+        ":method": "POST",
+        ":path": "/events?cee=no",
+        ":scheme": "https",
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "content-length": "514",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://www.reviewnote.co.kr",
+        "priority": "u=1, i",
+        "referer": "https://www.reviewnote.co.kr/",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "cross-site",
+        "sec-fetch-storage-access": "active",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      "request_body": {
+        "event_name": "PageView",
+        "fb.dynamic_product_ads": {},
+        "custom_data": {},
+        "event_id": "ob3_plugin-set_5b9d13a7a50460a07ed543c964789f7924182666846acbbfcde1b9d41bbb8f24",
+        "fb.pixel_id": "1560299358294472",
+        "fb.advanced_matching": {},
+        "website_context": {
+          "location": "https://www.reviewnote.co.kr/campaigns/1034125",
+          "referrer": "",
+          "isInIFrame": false
+        },
+        "fb.fbp": "fb.2.1767862051986.678081935299820321",
+        "event_meta_info": {
+          "experiment_detail": {
+            "name": "CEE_STRONG_PII",
+            "is_exposed": false,
+            "is_in_control": true,
+            "is_in_treatment": false
+          }
+        }
+      },
+      "response_status": 200,
+      "response_headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "https://www.reviewnote.co.kr",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "content-length": "0",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "application/json",
+        "date": "Thu, 08 Jan 2026 08:47:45 GMT",
+        "server": "Google Frontend",
+        "vary": "origin",
+        "x-cloud-trace-context": "6a120eb22de823cb90dd0290d3c149fa"
+      },
+      "response_body": null,
+      "response_size": 0,
+      "response_time_ms": 48.87,
+      "curl": "curl -X POST \\\n  'https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no' \\\n  -H ':authority: mpc-prod-24-s6uit34pua-uw.a.run.app' \\\n  -H ':method: POST' \\\n  -H ':path: /events?cee=no' \\\n  -H ':scheme: https' \\\n  -H 'accept: */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'content-type: text/plain;charset=UTF-8' \\\n  -H 'origin: https://www.reviewnote.co.kr' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.reviewnote.co.kr/' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: cross-site' \\\n  -H 'sec-fetch-storage-access: active' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \\\n  -d '{\"event_name\": \"PageView\", \"fb.dynamic_product_ads\": {}, \"custom_data\": {}, \"event_id\": \"ob3_plugin-set_5b9d13a7a50460a07ed543c964789f7924182666846acbbfcde1b9d41bbb8f24\", \"fb.pixel_id\": \"1560299358294472\", \"fb.advanced_matching\": {}, \"website_context\": {\"location\": \"https://www.reviewnote.co.kr/campaigns/1034125\", \"referrer\": \"\", \"isInIFrame\": false}, \"fb.fbp\": \"fb.2.1767862051986.678081935299820321\", \"event_meta_info\": {\"experiment_detail\": {\"name\": \"CEE_STRONG_PII\", \"is_exposed\": false, \"is_in_control\": true, \"is_in_treatment\": false}}}'"
+    },
+    {
+      "timestamp": "2026-01-08T17:47:32.145767",
+      "method": "GET",
+      "url": "https://www.reviewnote.co.kr/_next/data/pG-pKJ7ku1SNXDuxP4ki8/index.json",
+      "endpoint": "/_next/data/pG-pKJ7ku1SNXDuxP4ki8/index.json",
+      "request_headers": {
+        ":authority": "www.reviewnote.co.kr",
+        ":method": "GET",
+        ":path": "/_next/data/pG-pKJ7ku1SNXDuxP4ki8/index.json",
+        ":scheme": "https",
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "cookie": "isLogin=false; __Host-next-auth.csrf-token=ccc7cf6432dd2668b5871506eeb361e04b7bf0a3e83cb9b7fd8b9e039d9bd3a8%7Cb1da748dadf22189537b22b24c4c5ef23f7d0844f1f05faf52e16e963aad8bd9; __Secure-next-auth.callback-url=https%3A%2F%2Fwww.reviewnote.co.kr; token=; _fbp=fb.2.1767862051986.678081935299820321; _ga_XZVSWF43K1=GS2.1.s1767862052$o1$g0$t1767862052$j60$l0$h0; _ga=GA1.1.332466817.1767862052",
+        "priority": "u=1, i",
+        "purpose": "prefetch",
+        "referer": "https://www.reviewnote.co.kr/campaigns",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "x-middleware-prefetch": "1",
+        "x-nextjs-data": "1"
+      },
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "date": "Thu, 08 Jan 2026 08:47:58 GMT",
+        "server": "Vercel",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "icn1::icn1::g2s6m-1767862078285-6c5a9388a35f"
+      },
+      "response_body": "{\"pageProps\":{\"premiums\":[{\"id\":1026830,\"title\":\"삼성전자 갤럭시워치 8 스마트워치\",\"status\":\"SELECT\",\"sort\":\"DELIVERY\",\"channel\":\"BLOG\",\"infNum\":1,\"infPoint\":0,\"offer\":\"삼성전자 갤럭시워치 8 스마트워치 (옵션랜덤) (정가  419,000원)\",\"imageKey\":\"campaigns/5999a4e4-7db5-4be4-bd2b-80fea6c263e9\",\"city\":\"재택\",\"currentTurn\":1,\"applyEndAt\":\"2026-01-30T14:59:59.999Z\",\"reviewEndAt\":\"2026-02-13T14:59:59.999Z\",\"extendedReviewEndAt\":null,\"beforeReviewEndAt\":null,\"reviewlottoPosition\":1,\"hotDealPosition\":null,\"productPurchasePoint\":null,\"additionalRewardPoint\":null,\"applicantCount\":4413,\"isPremium\":false,\"premiumPosition\":null,\"category\":{\"title\":\"기타\"},\"sido\":{\"name\":\"재택\"}},{\"id\":1037853,\"title\":\"이차돌 플러스 울산대공원점\",\"status\":\"SELECT\",\"sort\":\"VISIT\",\"channel\":\"YOUTUBE\",\"infNum\":1,\"infPoint\":200000,\"offer\":\"식사권 10만원+포인트 20만 지급\",\"imageKey\":\"campaigns/b85eaf2f-5bb3-4639-86b4-254e3136c61c\",\"city\":\"울산\",\"currentTurn\":1,\"applyEndAt\":\"2026-01-18T14:59:59.999Z\",\"reviewEndAt\":\"2026-02-01T14:59:59.999Z\",\"extendedReviewEndAt\":null,\"beforeReviewEndAt\":... (truncated)",
+      "response_size": 19388,
+      "response_time_ms": 26186.41,
+      "curl": "curl -X GET \\\n  'https://www.reviewnote.co.kr/_next/data/pG-pKJ7ku1SNXDuxP4ki8/index.json' \\\n  -H ':authority: www.reviewnote.co.kr' \\\n  -H ':method: GET' \\\n  -H ':path: /_next/data/pG-pKJ7ku1SNXDuxP4ki8/index.json' \\\n  -H ':scheme: https' \\\n  -H 'accept: */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'cookie: isLogin=false; __Host-next-auth.csrf-token=ccc7cf6432dd2668b5871506eeb361e04b7bf0a3e83cb9b7fd8b9e039d9bd3a8%7Cb1da748dadf22189537b22b24c4c5ef23f7d0844f1f05faf52e16e963aad8bd9; __Secure-next-auth.callback-url=https%3A%2F%2Fwww.reviewnote.co.kr; token=; _fbp=fb.2.1767862051986.678081935299820321; _ga_XZVSWF43K1=GS2.1.s1767862052$o1$g0$t1767862052$j60$l0$h0; _ga=GA1.1.332466817.1767862052' \\\n  -H 'priority: u=1, i' \\\n  -H 'purpose: prefetch' \\\n  -H 'referer: https://www.reviewnote.co.kr/campaigns' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-origin' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \\\n  -H 'x-middleware-prefetch: 1' \\\n  -H 'x-nextjs-data: 1'"
+    },
+    {
+      "timestamp": "2026-01-08T17:47:58.751680",
+      "method": "GET",
+      "url": "https://www.reviewnote.co.kr/_next/data/pG-pKJ7ku1SNXDuxP4ki8/campaigns.json",
+      "endpoint": "/_next/data/pG-pKJ7ku1SNXDuxP4ki8/campaigns.json",
+      "request_headers": {
+        ":authority": "www.reviewnote.co.kr",
+        ":method": "GET",
+        ":path": "/_next/data/pG-pKJ7ku1SNXDuxP4ki8/campaigns.json",
+        ":scheme": "https",
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "cookie": "isLogin=false; __Host-next-auth.csrf-token=ccc7cf6432dd2668b5871506eeb361e04b7bf0a3e83cb9b7fd8b9e039d9bd3a8%7Cb1da748dadf22189537b22b24c4c5ef23f7d0844f1f05faf52e16e963aad8bd9; __Secure-next-auth.callback-url=https%3A%2F%2Fwww.reviewnote.co.kr; _fbp=fb.2.1767862051986.678081935299820321; _ga_XZVSWF43K1=GS2.1.s1767862052$o1$g0$t1767862052$j60$l0$h0; _ga=GA1.1.332466817.1767862052; token=",
+        "priority": "u=1, i",
+        "referer": "https://www.reviewnote.co.kr/campaigns",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "x-nextjs-data": "1"
+      },
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "date": "Thu, 08 Jan 2026 08:47:58 GMT",
+        "server": "Vercel",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "icn1::icn1::h24x6-1767862078743-d84bf19cbf8c"
+      },
+      "response_body": null,
+      "response_size": 0,
+      "response_time_ms": 75.43,
+      "curl": "curl -X GET \\\n  'https://www.reviewnote.co.kr/_next/data/pG-pKJ7ku1SNXDuxP4ki8/campaigns.json' \\\n  -H ':authority: www.reviewnote.co.kr' \\\n  -H ':method: GET' \\\n  -H ':path: /_next/data/pG-pKJ7ku1SNXDuxP4ki8/campaigns.json' \\\n  -H ':scheme: https' \\\n  -H 'accept: */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'cookie: isLogin=false; __Host-next-auth.csrf-token=ccc7cf6432dd2668b5871506eeb361e04b7bf0a3e83cb9b7fd8b9e039d9bd3a8%7Cb1da748dadf22189537b22b24c4c5ef23f7d0844f1f05faf52e16e963aad8bd9; __Secure-next-auth.callback-url=https%3A%2F%2Fwww.reviewnote.co.kr; _fbp=fb.2.1767862051986.678081935299820321; _ga_XZVSWF43K1=GS2.1.s1767862052$o1$g0$t1767862052$j60$l0$h0; _ga=GA1.1.332466817.1767862052; token=' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.reviewnote.co.kr/campaigns' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-origin' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \\\n  -H 'x-nextjs-data: 1'"
+    },
+    {
+      "timestamp": "2026-01-08T17:47:31.916264",
+      "method": "GET",
+      "url": "https://www.reviewnote.co.kr/api/v2/sidos",
+      "endpoint": "/api/v2/sidos",
+      "request_headers": {
+        ":authority": "www.reviewnote.co.kr",
+        ":method": "GET",
+        ":path": "/api/v2/sidos",
+        ":scheme": "https",
+        "accept": "application/json, text/plain, */*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "cookie": "isLogin=false",
+        "priority": "u=1, i",
+        "referer": "https://www.reviewnote.co.kr/campaigns?s%5C=popular",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      "request_body": null,
+      "response_status": 200,
+      "response_headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "date": "Thu, 08 Jan 2026 08:47:58 GMT",
+        "etag": "\"mksgi7yvxv4r7\"",
+        "server": "Vercel",
+        "x-vercel-cache": "MISS",
+        "x-vercel-id": "icn1::icn1::mtd4x-1767862078828-4cc25adbb3d1"
+      },
+      "response_body": "[{\"id\":299,\"name\":\"재택\",\"guguns\":[{\"id\":300,\"name\":\"재택\"}]},{\"id\":53,\"name\":\"서울\",\"guguns\":[{\"id\":134,\"name\":\"강남구\"},{\"id\":138,\"name\":\"강동구\"},{\"id\":131,\"name\":\"강북구\"},{\"id\":139,\"name\":\"강서구\"},{\"id\":128,\"name\":\"관악구\"},{\"id\":130,\"name\":\"광진구\"},{\"id\":135,\"name\":\"구로구\"},{\"id\":140,\"name\":\"금천구\"},{\"id\":141,\"name\":\"노원구\"},{\"id\":142,\"name\":\"도봉구\"},{\"id\":143,\"name\":\"동대문구\"},{\"id\":146,\"name\":\"동작구\"},{\"id\":150,\"name\":\"마포구\"},{\"id\":145,\"name\":\"서대문구\"},{\"id\":147,\"name\":\"서초구\"},{\"id\":144,\"name\":\"성동구\"},{\"id\":148,\"name\":\"성북구\"},{\"id\":152,\"name\":\"송파구\"},{\"id\":153,\"name\":\"양천구\"},{\"id\":149,\"name\":\"영등포구\"},{\"id\":151,\"name\":\"용산구\"},{\"id\":155,\"name\":\"은평구\"},{\"id\":156,\"name\":\"종로구\"},{\"id\":158,\"name\":\"중구\"},{\"id\":154,\"name\":\"중랑구\"}]},{\"id\":52,\"name\":\"경기\",\"guguns\":[{\"id\":83,\"name\":\"가평군\"},{\"id\":84,\"name\":\"고양시\"},{\"id\":93,\"name\":\"과천시\"},{\"id\":101,\"name\":\"광명시\"},{\"id\":91,\"name\":\"광주시\"},{\"id\":89,\"name\":\"구리시\"},{\"id\":95,\"name\":\"군포시\"},{\"id\":109,\"name\":\"김포시\"},{\"id\":118,\"name\":\"남양주시\"},{\"id\":112,\"name\":\"동두천시\"},{\"id\":115,\"name\":\"부천시\"},{\"id\":116,\"name\"... (truncated)",
+      "response_size": 7603,
+      "response_time_ms": 26985.73,
+      "curl": "curl -X GET \\\n  'https://www.reviewnote.co.kr/api/v2/sidos' \\\n  -H ':authority: www.reviewnote.co.kr' \\\n  -H ':method: GET' \\\n  -H ':path: /api/v2/sidos' \\\n  -H ':scheme: https' \\\n  -H 'accept: application/json, text/plain, */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'cookie: isLogin=false' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.reviewnote.co.kr/campaigns?s%5C=popular' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: same-origin' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'"
+    },
+    {
+      "timestamp": "2026-01-08T17:47:45.774746",
+      "method": "POST",
+      "url": "https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no",
+      "endpoint": "/events",
+      "request_headers": {
+        ":authority": "mpc-prod-24-s6uit34pua-uw.a.run.app",
+        ":method": "POST",
+        ":path": "/events?cee=no",
+        ":scheme": "https",
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br, zstd",
+        "accept-language": "ko-KR,ko;q=0.9",
+        "content-length": "506",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://www.reviewnote.co.kr",
+        "priority": "u=1, i",
+        "referer": "https://www.reviewnote.co.kr/",
+        "sec-ch-ua": "\"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"macOS\"",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "cross-site",
+        "sec-fetch-storage-access": "active",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+      },
+      "request_body": {
+        "event_name": "PageView",
+        "fb.dynamic_product_ads": {},
+        "custom_data": {},
+        "event_id": "ob3_plugin-set_f349f30bc11eae71f8c2936b8b83039b7daf576e2f35d159c468ddf7d0811dad",
+        "fb.pixel_id": "1560299358294472",
+        "fb.advanced_matching": {},
+        "website_context": {
+          "location": "https://www.reviewnote.co.kr/sns/login",
+          "referrer": "",
+          "isInIFrame": false
+        },
+        "fb.fbp": "fb.2.1767862051986.678081935299820321",
+        "event_meta_info": {
+          "experiment_detail": {
+            "name": "CEE_STRONG_PII",
+            "is_exposed": false,
+            "is_in_control": true,
+            "is_in_treatment": false
+          }
+        }
+      },
+      "response_status": 200,
+      "response_headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "https://www.reviewnote.co.kr",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "content-length": "0",
+        "content-security-policy": "default-src 'none'",
+        "content-type": "application/json",
+        "date": "Thu, 08 Jan 2026 08:47:58 GMT",
+        "server": "Google Frontend",
+        "vary": "origin",
+        "x-cloud-trace-context": "47c0fa98468b9b0b2dd07f6513e647e4"
+      },
+      "response_body": null,
+      "response_size": 0,
+      "response_time_ms": 13173.62,
+      "curl": "curl -X POST \\\n  'https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no' \\\n  -H ':authority: mpc-prod-24-s6uit34pua-uw.a.run.app' \\\n  -H ':method: POST' \\\n  -H ':path: /events?cee=no' \\\n  -H ':scheme: https' \\\n  -H 'accept: */*' \\\n  -H 'accept-language: ko-KR,ko;q=0.9' \\\n  -H 'content-type: text/plain;charset=UTF-8' \\\n  -H 'origin: https://www.reviewnote.co.kr' \\\n  -H 'priority: u=1, i' \\\n  -H 'referer: https://www.reviewnote.co.kr/' \\\n  -H 'sec-ch-ua: \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'sec-fetch-dest: empty' \\\n  -H 'sec-fetch-mode: cors' \\\n  -H 'sec-fetch-site: cross-site' \\\n  -H 'sec-fetch-storage-access: active' \\\n  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36' \\\n  -d '{\"event_name\": \"PageView\", \"fb.dynamic_product_ads\": {}, \"custom_data\": {}, \"event_id\": \"ob3_plugin-set_f349f30bc11eae71f8c2936b8b83039b7daf576e2f35d159c468ddf7d0811dad\", \"fb.pixel_id\": \"1560299358294472\", \"fb.advanced_matching\": {}, \"website_context\": {\"location\": \"https://www.reviewnote.co.kr/sns/login\", \"referrer\": \"\", \"isInIFrame\": false}, \"fb.fbp\": \"fb.2.1767862051986.678081935299820321\", \"event_meta_info\": {\"experiment_detail\": {\"name\": \"CEE_STRONG_PII\", \"is_exposed\": false, \"is_in_control\": true, \"is_in_treatment\": false}}}'"
+    }
+  ]
+}

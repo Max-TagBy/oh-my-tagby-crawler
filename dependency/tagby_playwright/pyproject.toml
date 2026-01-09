@@ -1,0 +1,27 @@
+[project]
+name = "tagby_playwright"
+version = "0.1.0"
+description = "Playwright Browser Manager with Network Capture"
+authors = [{ name = "TagBy", email = "dev@tagby.io" }]
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.40.0",
+    "pydantic>=2.0.0",
+    "domain",
+]
+
+[tool.uv.sources]
+domain = { path = "../../domain", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["tagby_playwright"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["tagby_playwright"]

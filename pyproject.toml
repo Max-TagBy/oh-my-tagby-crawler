@@ -1,0 +1,60 @@
+[project]
+name = "revu-crawler"
+version = "0.1.0"
+description = "Interactive Network Monitor - Browser Extension Style Crawler"
+authors = [{ name = "TagBy Devs", email = "dev@tagby.io" }]
+requires-python = ">=3.10"
+dependencies = [
+    "ruff>=0.5.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["domain", "dependency", "application"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.pyright]
+include = [
+    "application",
+    "domain",
+    "dependency",
+]
+
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.venv",
+    "**/venv",
+    "**/.git",
+    "**/*.pyc",
+]
+
+extraPaths = [
+    "domain",
+    "dependency/tagby_playwright",
+    "application/crawler",
+]
+
+typeCheckingMode = "basic"
+pythonVersion = "3.10"
