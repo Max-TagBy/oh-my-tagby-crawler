@@ -1270,8 +1270,11 @@ OVERLAY_JS = """
         matches.sort((a, b) => b.score - a.score);
 
         console.log('[Inspector] Found matches:', matches.length);
-        if (matches.length === 0) {
-            console.log('[Inspector] Debug info (first 10 rejections):', debugInfo.slice(0, 10));
+        if (matches.length === 0 && debugInfo.length > 0) {
+            // 상세 rejection 이유 출력
+            debugInfo.slice(0, 5).forEach((info, i) => {
+                console.log('[Inspector] Rejection ' + i + ': ' + info.reason + ' | url=' + info.url);
+            });
         }
 
         return matches.slice(0, 5);
